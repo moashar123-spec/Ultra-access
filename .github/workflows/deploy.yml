@@ -31,7 +31,11 @@ jobs:
         run: |
           mkdir site-source
           unzip -q Ultra-access-github-pages-ready.zip -d site-source
-
+     
+      - name: Fix esbuild dependency
+        working-directory: site-source/Ultra-access--main
+        run: npm pkg set devDependencies.esbuild="^0.28.2"
+        
       - name: Install dependencies
         working-directory: site-source/Ultra-access--main
         run: npm install
